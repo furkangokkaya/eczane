@@ -12,11 +12,36 @@ import time
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
 
 logger = logging.getLogger("bitlis_platform.pharmacy")
+
+TZ_TR = ZoneInfo("Europe/Istanbul")
+
+
+def now_tr() -> datetime:
+    """Europe/Istanbul — nöbet günü/saati için tek kaynak."""
+    return datetime.now(TZ_TR)
+
+
+def pharmacy_duty_moment(now: Optional[datetime] = None) -> datetime:
+    """
+    Paylaşım/cache hedef anı.
+
+    Nöbet: takvim günü akşamından ertesi sabaha.
+    18:00 paylaşımı → o günün listesi. Gece 00:00–08:59 → hâlâ dünün listesi.
+    """
+    moment = now or now_tr()
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=TZ_TR)
+    else:
+        moment = moment.astimezone(TZ_TR)
+    if moment.hour < 9:
+        moment = moment - timedelta(days=1)
+    return moment
 
 SOURCE_URL = "https://www.eczaneler.gen.tr/nobetci-bitlis"
 SOURCE_URLS = (
@@ -794,7 +819,7 @@ def _pick_today_block_index(
     """
     Güncel nöbet tablosu.
 
-    for_daily_publish=True (varsayılan): Bugün başlayan dönem — 12:00 paylaşımı
+    for_daily_publish=True (varsayılan): Bugün başlayan dönem — 18:00 paylaşımı
     için «25 Mayıs akşamından …» tablosu (Atalay vb.), dün sabaha kadar biten değil.
 
     for_daily_publish=False: Gece 08:00 öncesinde hâlâ sabaha kadar süren dönem.
@@ -853,14 +878,41 @@ def _group_by_district(rows: List[Dict[str, str]]) -> Dict[str, List[Dict[str, s
     return grouped
 
 
+def _as_naive_tr(now: datetime) -> datetime:
+    if now.tzinfo is None:
+        return now
+    return now.astimezone(TZ_TR).replace(tzinfo=None)
+
+
 def _normalized_period_text(now: datetime) -> str:
-    """Nöbet aralığını bugünden yarın sabahına sabit üret."""
-    start = now
-    end = now + timedelta(days=1)
+    """Nöbet aralığını o gün akşamından yarın sabahına sabit üret."""
+    start = _as_naive_tr(now)
+    end = start + timedelta(days=1)
     return (
         f"{start.day} {MONTHS_TR[start.month]} {WEEKDAYS_TR[start.weekday()]} akşamından "
         f"{end.day} {MONTHS_TR[end.month]} {WEEKDAYS_TR[end.weekday()]} sabahına kadar."
     )
+
+
+def apply_duty_period(data: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, Any]:
+    """Cache/paylaşım metnini «akşam → ertesi sabah» diline sabitle."""
+    if not isinstance(data, dict):
+        return data
+    out = dict(data)
+    duty = now
+    raw_date = str(out.get("date") or "").strip()
+    if raw_date:
+        try:
+            duty = datetime.strptime(raw_date, "%Y-%m-%d")
+        except ValueError:
+            duty = now or now_tr()
+    if duty is None:
+        duty = now_tr()
+    duty_n = _as_naive_tr(duty)
+    out["date"] = duty_n.strftime("%Y-%m-%d")
+    out["date_label"] = duty_n.strftime("%d.%m.%Y")
+    out["period"] = _normalized_period_text(duty_n)
+    return out
 
 
 def _result_from_rows(
@@ -870,6 +922,7 @@ def _result_from_rows(
     *,
     no_duty_keys: Optional[set] = None,
 ) -> Dict[str, Any]:
+    _ = period  # kaynak metni belirsiz kalmasın — her zaman akşam→sabah
     grouped = _group_by_district(rows)
     districts_out: List[Dict[str, Any]] = []
     total = 0
@@ -886,15 +939,15 @@ def _result_from_rows(
         })
         total += len(items)
 
-    period_out = (period or "").strip() or _normalized_period_text(now)
+    duty = _as_naive_tr(now)
     return {
         "ok": total > 0,
-        "date": now.strftime("%Y-%m-%d"),
-        "date_label": now.strftime("%d.%m.%Y"),
-        "period": period_out,
+        "date": duty.strftime("%Y-%m-%d"),
+        "date_label": duty.strftime("%d.%m.%Y"),
+        "period": _normalized_period_text(duty),
         "districts": districts_out,
         "total": total,
-        "fetched_at": now.isoformat(timespec="seconds"),
+        "fetched_at": now_tr().isoformat(timespec="seconds"),
     }
 
 
@@ -1897,12 +1950,13 @@ def fetch_duty_pharmacies(
     scrape_if_stale: bool = False,
 ) -> Dict[str, Any]:
     """
-    Nöbetçi eczaneler.
+    Nöbetçi eczaneler — hedef gün: akşam→ertesi sabah nöbeti (TR).
 
     github_only=True (varsayılan): yalnızca GitHub raw JSON cache.
-    github_only=False: eczaneler.gen.tr canlı scrape (GitHub Actions güncellemesi için).
+    github_only=False: canlı scrape (GitHub Actions / sunucu yedeği).
     """
-    now = datetime.now()
+    clock = now_tr()
+    now = pharmacy_duty_moment(clock)
     today = now.strftime("%Y-%m-%d")
 
     if github_only:
@@ -1927,7 +1981,7 @@ def fetch_duty_pharmacies(
                     "GitHub eczane cache eski (%s) — allow_stale_fallback ile kullanılıyor.",
                     remote.get("date") or "-",
                 )
-                return remote
+                return apply_duty_period(remote, now)
             cache_day = str(remote.get("date") or "").strip()
             if scrape_if_stale:
                 logger.info(
@@ -1944,6 +1998,7 @@ def fetch_duty_pharmacies(
                 )
                 if scraped.get("ok") and str(scraped.get("date") or "") == today:
                     scraped["source_mode"] = "scrape_after_stale_github"
+                    scraped = apply_duty_period(scraped, now)
                     _save_today_cache(scraped)
                     logger.info(
                         "Nöbetçi eczane canlı kaynaktan alındı (GitHub cache: %s).",
@@ -1956,15 +2011,19 @@ def fetch_duty_pharmacies(
                 )
             result = _result_from_rows(now, [])
             result["error"] = (
-                f"GitHub eczane cache güncel değil (cache: {cache_day}, bugün: {today})"
+                f"GitHub eczane cache güncel değil (cache: {cache_day}, nöbet günü: {today})"
             )
             result["_stale"] = True
             result["_cache_date"] = cache_day
             logger.info(result["error"])
             return result
 
+        remote = apply_duty_period(remote, now)
         _save_today_cache(remote)
-        logger.info("Nöbetçi eczane GitHub cache: %s", url)
+        logger.info("Nöbetçi eczane GitHub cache: %s (%s)", url, today)
         return remote
 
-    return _scrape_live_pharmacies(now, for_daily_publish=for_daily_publish)
+    scraped = _scrape_live_pharmacies(now, for_daily_publish=for_daily_publish)
+    if scraped.get("ok"):
+        scraped = apply_duty_period(scraped, now)
+    return scraped

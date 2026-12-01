@@ -19,7 +19,9 @@ from bitlis_services.pharmacy import (  # noqa: E402
     _fetch_from_bitlisecza,
     _fetch_from_eczaneleri,
     _scrape_live_pharmacies,
+    apply_duty_period,
     is_pharmacy_cache_complete,
+    pharmacy_duty_moment,
     pharmacy_missing_district_keys,
 )
 
@@ -43,10 +45,22 @@ def _acceptable_source(source: str) -> bool:
 
 
 def main() -> int:
-    today = _today_tr()
-    print(f"TR tarih: {today}", flush=True)
+    clock = datetime.now(TZ_TR)
+    # 09:00 öncesi yeni güne geçme — gece nöbeti hâlâ dünün listesinde
+    if clock.hour < 9:
+        if OUT.exists():
+            print(
+                "Atlandi: 09:00 TR oncesi cache yazilmaz "
+                "(gece nobeti onceki gun akşami→bu sabah).",
+                flush=True,
+            )
+            return 0
+        print("Uyari: 09:00 oncesi ve cache yok — dunun nobeti yazilacak.", flush=True)
 
-    now = datetime.now(TZ_TR)
+    now = pharmacy_duty_moment(clock)
+    today = now.strftime("%Y-%m-%d")
+    print(f"TR saat: {clock.isoformat(timespec='seconds')} · nöbet günü: {today}", flush=True)
+
     data: dict = {}
     last_error = ""
     for attempt in range(1, 4):
@@ -112,11 +126,12 @@ def main() -> int:
         )
         return 1
 
+    data = apply_duty_period(data, now)
     payload = {k: v for k, v in data.items() if not str(k).startswith("_")}
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     src = data.get("source") or BITLISECZA_URL or ECZANELERI_CITY_URL
     print(
-        f"OK: {data.get('total', 0)} eczane — {today} — {src} -> {OUT.name}",
+        f"OK: {data.get('total', 0)} eczane — {today} — {data.get('period')} — {src} -> {OUT.name}",
         flush=True,
     )
     return 0

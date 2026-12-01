@@ -1,25 +1,35 @@
 #!/usr/bin/env python3
-"""Remote cache bugün hazırsa GitHub Actions scrape adımını atla."""
+"""Remote cache nöbet günü hazırsa GitHub Actions scrape adımını atla."""
 from __future__ import annotations
 
 import json
 import os
 import subprocess
 import sys
-from datetime import datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from bitlis_services.pharmacy import is_pharmacy_cache_complete  # noqa: E402
+from bitlis_services.pharmacy import (  # noqa: E402
+    is_pharmacy_cache_complete,
+    pharmacy_duty_moment,
+)
 
-TZ_TR = ZoneInfo("Europe/Istanbul")
+
+def _acceptable_source(source: str) -> bool:
+    s = (source or "").lower()
+    return (
+        "bitlisecza" in s
+        or "eczaneleri.org" in s
+        or "hurriyet" in s
+        or "eczaneler.gen.tr" in s
+        or "merged" in s
+    )
 
 
 def main() -> int:
-    today = datetime.now(TZ_TR).strftime("%Y-%m-%d")
+    today = pharmacy_duty_moment().strftime("%Y-%m-%d")
     r = subprocess.run(
         ["git", "show", "origin/main:bitlis_pharmacy_cache.json"],
         cwd=ROOT,
@@ -32,7 +42,7 @@ def main() -> int:
             data = json.loads(r.stdout)
             ready = (
                 str(data.get("date") or "") == today
-                and "eczaneleri.org" in str(data.get("source") or "").lower()
+                and _acceptable_source(str(data.get("source") or ""))
                 and is_pharmacy_cache_complete(data)
             )
         except Exception:
@@ -44,9 +54,9 @@ def main() -> int:
             fh.write(f"ready={'true' if ready else 'false'}\n")
 
     if ready:
-        print(f"Remote cache hazir ({today}) — scrape atlanacak.")
+        print(f"Remote cache hazir (nobet gunu {today}) — scrape atlanacak.")
         return 0
-    print(f"Remote cache guncellenmeli (bugun: {today}).")
+    print(f"Remote cache guncellenmeli (nobet gunu: {today}).")
     return 0
 
 
