@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "date": "2026-11-30",
-  "date_label": "30.11.2026",
-  "period": "30 Kasım 2026 Bitlis'de Bugün Nöbetçi Eczaneler",
+  "date": "2026-12-01",
+  "date_label": "01.12.2026",
+  "period": "01 Aralık 2026 Bitlis'de Bugün Nöbetçi Eczaneler",
   "districts": [
     {
       "key": "merkez",
       "name": "Merkez",
       "pharmacies": [
         {
-          "name": "BİTLİS Eczanesi",
-          "address": "HÜSREVPAŞA MAH.1208 SK.A/BLOK NO:6H(NOKTA MARKET YANI)",
-          "phone": "0(434)226-06-26"
+          "name": "İLKAY Eczanesi",
+          "address": "BEŞ MİNARE MAH.AHMET EREN BULVARI (ÜNİVERSİTE MEVKİ 4.ETAP TOKİ GİRİŞİ YANI)",
+          "phone": "0(543)950-98-13"
         }
       ],
       "count": 1,
@@ -22,9 +22,9 @@
       "name": "Mutki",
       "pharmacies": [
         {
-          "name": "CAN Eczanesi",
-          "address": "Pınarbaşı Mah. Halk sokak No: 2/1 Mutki/ Bitlis",
-          "phone": "0(434)711-20-20"
+          "name": "BARIŞ Eczanesi",
+          "address": "YENİ MAH.KİLER CAD.1 NO:2/A",
+          "phone": "0(434)711-26-25"
         }
       ],
       "count": 1,
@@ -35,9 +35,9 @@
       "name": "Ahlat",
       "pharmacies": [
         {
-          "name": "YAŞAM Eczanesi",
-          "address": "SELÇUKLU MAH.MESUT ARDIÇ CAD.NO:4",
-          "phone": "0(551)973-04-73"
+          "name": "YILDIZ Eczanesi",
+          "address": "SELÇUKLU MAH.CUMHURİYET CAD.PROF.DR.HALUK DURSUN SK.NO:3/9 yukarı çarşı denizbank arkası",
+          "phone": "0(434)502-66-57"
         }
       ],
       "count": 1,
@@ -48,9 +48,9 @@
       "name": "Adilcevaz",
       "pharmacies": [
         {
-          "name": "BULVAR Eczanesi",
-          "address": "ÇAYIR MAH. CUMHURİYET CADDESİ NO:276/E",
-          "phone": "0(434)502-67-02"
+          "name": "KAĞAN Eczanesi",
+          "address": "ÇAYIR MAH.RECEP TAYYİP ERDOĞAN BULVARI NO:23/C",
+          "phone": "0(434)311-23-39"
         }
       ],
       "count": 1,
@@ -61,9 +61,9 @@
       "name": "Güroymak",
       "pharmacies": [
         {
-          "name": "MÜJDE Eczanesi",
-          "address": "BAĞLAR MAH.MUŞ BULVARI NO:54/A",
-          "phone": "0(434)511-26-88"
+          "name": "DEVA Eczanesi",
+          "address": "GÜROYMAK İLÇESİ BİTLİS BULVARI KÜMBET MAH. NO:7",
+          "phone": "0(434)511-38-00"
         }
       ],
       "count": 1,
@@ -74,9 +74,9 @@
       "name": "Hizan",
       "pharmacies": [
         {
-          "name": "HİZAN ZARA Eczanesi",
-          "address": "KÜLTÜR MAH.HÜKÜMET CAD.NO:42/G",
-          "phone": "0(434)611-21-00"
+          "name": "HİZAN DEVA Eczanesi",
+          "address": "KÜLTÜR MAH.HASTANE CAD.NO:10/B",
+          "phone": "0(434)611-18-80"
         }
       ],
       "count": 1,
@@ -87,14 +87,14 @@
       "name": "Tatvan",
       "pharmacies": [
         {
-          "name": "TATVAN Eczanesi",
-          "address": "CUM. CAD. NO:206",
-          "phone": "0(434)827-26-53"
+          "name": "ALTINDAL Eczanesi",
+          "address": "KARŞIYAKA MAH. HASTANE CAD. SAĞLIK İŞ MERKEZİ NO:20/B(RAHVA MEVKİ)",
+          "phone": "0(434)829-13-81"
         },
         {
-          "name": "MUTLU Eczanesi",
-          "address": "KARŞIYAKA MAH. BİTLİS TATVAN DEVLET HASTANESİ KARŞISI SAĞLIK İŞ MERKEZİ NO:G/20 (RAHVA MEVKİ)",
-          "phone": "0(434)829-11-11"
+          "name": "YENI GÜVEN Eczanesi",
+          "address": "CUM.CAD NO:245",
+          "phone": "0(434)827-07-80"
         }
       ],
       "count": 2,
@@ -102,7 +102,7 @@
     }
   ],
   "total": 8,
-  "fetched_at": "2026-11-30T02:47:48+03:00",
+  "fetched_at": "2026-12-01T11:24:35+03:00",
   "source": "bitlisecza.org.tr",
   "source_mode": "bitlisecza_official",
   "source_url": "https://www.bitlisecza.org.tr/nobetci-eczaneler"
