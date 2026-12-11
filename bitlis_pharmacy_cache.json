@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "date": "2026-12-08",
-  "date_label": "08.12.2026",
-  "period": "8 Aralık Salı akşamından 9 Aralık Çarşamba sabahına kadar.",
+  "date": "2026-12-11",
+  "date_label": "11.12.2026",
+  "period": "11 Aralık Cuma akşamından 12 Aralık Cumartesi sabahına kadar.",
   "districts": [
     {
       "key": "merkez",
       "name": "Merkez",
       "pharmacies": [
         {
-          "name": "ÖZGÜL Eczanesi",
-          "address": "BEŞMİNARE MAH.AHMET EREN BULVARI NO:118-E(BİTLİS DEVLET HAST.KARŞISI)",
-          "phone": "0(434)246-88-13"
+          "name": "GÜNEŞ Eczanesi",
+          "address": "Beşminare Mah.Ahmet Eren Bulvarı Vadi Kent Sitesi A Blok No:47(Bitlis Diş Hastanesi Karşısı)",
+          "phone": "0(434)246-84-91"
         }
       ],
       "count": 1,
@@ -35,9 +35,9 @@
       "name": "Ahlat",
       "pharmacies": [
         {
-          "name": "NUR Eczanesi",
-          "address": "Selçuklu Mah.Şehit Mesut Ardıç Caddesi NO:71 Dükkan 31",
-          "phone": "0(530)683-37-72"
+          "name": "HALK Eczanesi",
+          "address": "SELÇUKLU MAH. SELÇUKLU CAD. NO:94",
+          "phone": "0(434)412-49-30"
         }
       ],
       "count": 1,
@@ -48,9 +48,9 @@
       "name": "Adilcevaz",
       "pharmacies": [
         {
-          "name": "ESEN Eczanesi",
-          "address": "CEVİZLİ MAH. 801.SOKAK NO:4 A",
-          "phone": "0(434)311-20-01"
+          "name": "YENİGÜN Eczanesi",
+          "address": "ORTA MAH.CUMHURİYET CAD.NO:125",
+          "phone": "0(434)311-37-55"
         }
       ],
       "count": 1,
@@ -61,9 +61,9 @@
       "name": "Güroymak",
       "pharmacies": [
         {
-          "name": "NORŞİN Eczanesi",
-          "address": "Barış mahallesi Ziraat Bankası Arkası Eski Emniyet Amirliği Yanı 1002.Sk.Kapı No:8",
-          "phone": "0(542)133-95-13"
+          "name": "TURAN Eczanesi",
+          "address": "BAĞLAR MAH. MUŞ BULV. NO:44A",
+          "phone": "0(434)511-22-80"
         }
       ],
       "count": 1,
@@ -74,9 +74,9 @@
       "name": "Hizan",
       "pharmacies": [
         {
-          "name": "EYLÜL Eczanesi",
-          "address": "CUM.CAD. PTT KARSISI NO:26/D",
-          "phone": "0(434)611-12-48"
+          "name": "ŞİFA Eczanesi",
+          "address": "KÜLTÜR MAH.HÜKÜMET CAD.NO:40/B",
+          "phone": "0(501)086-04-47"
         }
       ],
       "count": 1,
@@ -87,14 +87,14 @@
       "name": "Tatvan",
       "pharmacies": [
         {
-          "name": "GÖL Eczanesi",
-          "address": "KARŞIYAKA MAH. HASTANE CAD. SAĞLIK İŞ MERKEZİ NO:20/J(RAHVA MEVKİ)",
-          "phone": "0(434)827-00-99"
+          "name": "ALTINDAL Eczanesi",
+          "address": "KARŞIYAKA MAH. HASTANE CAD. SAĞLIK İŞ MERKEZİ NO:20/B(RAHVA MEVKİ)",
+          "phone": "0(434)829-13-81"
         },
         {
-          "name": "DÜNYA Eczanesi",
-          "address": "TUĞ MAH. CUMHURİYET BULVARI NO:242/C(BARAN KUYUMCULUK KARŞISI) BARAN KUYUMCULUK KARŞISI",
-          "phone": "0(434)827-33-13"
+          "name": "FUAR Eczanesi",
+          "address": "FUAR MAH.CUMHURİYET BULVARI NO:392/A",
+          "phone": "0(434)828-28-13"
         }
       ],
       "count": 2,
@@ -102,7 +102,7 @@
     }
   ],
   "total": 8,
-  "fetched_at": "2026-12-08T22:24:39+03:00",
+  "fetched_at": "2026-12-11T10:15:53+03:00",
   "source": "bitlisecza.org.tr",
   "source_mode": "bitlisecza_official",
   "source_url": "https://www.bitlisecza.org.tr/nobetci-eczaneler"
