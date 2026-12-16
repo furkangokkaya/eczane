@@ -1,20 +1,14 @@
 {
   "ok": true,
-  "date": "2026-12-15",
-  "date_label": "15.12.2026",
-  "period": "15 Aralık Salı akşamından 16 Aralık Çarşamba sabahına kadar.",
+  "date": "2026-12-16",
+  "date_label": "16.12.2026",
+  "period": "16 Aralık Çarşamba akşamından 17 Aralık Perşembe sabahına kadar.",
   "districts": [
     {
       "key": "merkez",
       "name": "Merkez",
-      "pharmacies": [
-        {
-          "name": "DİNÇ Eczanesi",
-          "address": "HÜSREVPAŞA MAH.AHMET EREN BULVARI DIŞ KAPI NO:47D B/BLOK ( BİTLİS BELEDİYESİ KARŞISI FİDAN PATANESİ YANI)",
-          "phone": "0(434)502-58-49"
-        }
-      ],
-      "count": 1,
+      "pharmacies": [],
+      "count": 0,
       "no_duty": false
     },
     {
@@ -22,8 +16,8 @@
       "name": "Mutki",
       "pharmacies": [
         {
-          "name": "DEVA Eczanesi",
-          "address": "Yeni Mahalle Kiler Caddesi no:12/E",
+          "name": "Deva Eczanesi",
+          "address": "Yeni Mahalle, Kiler Caddesi No:12/E Mutki / Bitlis",
           "phone": "0(553)454-12-21"
         }
       ],
@@ -35,9 +29,9 @@
       "name": "Ahlat",
       "pharmacies": [
         {
-          "name": "DERMAN Eczanesi",
-          "address": "SELÇUKLU MAHALLESİ SELÇUKLU SOKAK NO:91/95B",
-          "phone": "0(434)412-50-40"
+          "name": "Derman Eczanesi",
+          "address": "Selçuklu Mahallesi, Selçuklu Sokak No:91-95/B Ahlat / Bitlis",
+          "phone": "0 (434) 412-50-40"
         }
       ],
       "count": 1,
@@ -48,9 +42,9 @@
       "name": "Adilcevaz",
       "pharmacies": [
         {
-          "name": "BULVAR Eczanesi",
-          "address": "ÇAYIR MAH. CUMHURİYET CADDESİ NO:276/E",
-          "phone": "0(434)502-67-02"
+          "name": "Bulvar Eczanesi",
+          "address": "Çayır Mahallesi, Cumhuriyet Caddesi No:276/E Adilcevaz / Bitlis",
+          "phone": "0 (533) 468-42-10"
         }
       ],
       "count": 1,
@@ -61,8 +55,8 @@
       "name": "Güroymak",
       "pharmacies": [
         {
-          "name": "YAVUZ Eczanesi",
-          "address": "BAĞLAR MAHALLESİ MUŞ CADDESİ 506.SOK. NO:21",
+          "name": "Yavuz Eczanesi",
+          "address": "Bağlar Mahallesi Muş Caddesi 506 Sokak, No:21 Güroymak / Bitlis",
           "phone": "0(434)511-33-13"
         }
       ],
@@ -74,8 +68,8 @@
       "name": "Hizan",
       "pharmacies": [
         {
-          "name": "SAĞLIK Eczanesi",
-          "address": "KÜLTÜR MAH.FARUKBEKARLAR CAD.NO:3/E",
+          "name": "Sağlik Eczanesi",
+          "address": "Esentepe Mah.horozdere Cad.cumhuriyet Sk.no:3E (Merkez Cami Karşisi)",
           "phone": "0(536)392-34-13"
         }
       ],
@@ -87,23 +81,22 @@
       "name": "Tatvan",
       "pharmacies": [
         {
-          "name": "SU Eczanesi",
-          "address": "KARŞIYAKA MAH.HASTANE CADDESİ SAĞLIK İŞ MERKEZİ NO:20/F(TATVAN BİTLİS DEVLET HAST.KARŞ.)",
-          "phone": "0(434)829-13-85"
+          "name": "Lokman Hekim Eczanesi",
+          "address": "Saray Mahallesi, Cumhuriyet Caddesi, No:209/1 Tatvan / Bitlis",
+          "phone": "0(434)827-04-34"
         },
         {
-          "name": "LOKMAN HEKİM Eczanesi",
-          "address": "AYDINLAR MAHLESİ CUMHURİYET CAD.NO:84",
-          "phone": "0(434)827-04-34"
+          "name": "Su Eczanesi",
+          "address": "Karşıyaka Mahallesi, Hastane Caddesi Sağlık İş Merkezi No:20/F Tatvan / Bitlis",
+          "phone": "0(434)829-13-85"
         }
       ],
       "count": 2,
       "no_duty": false
     }
   ],
-  "total": 8,
-  "fetched_at": "2026-12-15T11:08:37+03:00",
-  "source": "bitlisecza.org.tr",
-  "source_mode": "bitlisecza_official",
-  "source_url": "https://www.bitlisecza.org.tr/nobetci-eczaneler"
+  "total": 7,
+  "fetched_at": "2026-12-16T10:09:55+03:00",
+  "source": "hurriyet.com.tr",
+  "source_mode": "merged"
 }
