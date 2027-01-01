@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "date": "2026-12-31",
-  "date_label": "31.12.2026",
-  "period": "31 Aralık Perşembe akşamından 1 Ocak Cuma sabahına kadar.",
+  "date": "2027-01-01",
+  "date_label": "01.01.2027",
+  "period": "1 Ocak Cuma akşamından 2 Ocak Cumartesi sabahına kadar.",
   "districts": [
     {
       "key": "merkez",
       "name": "Merkez",
       "pharmacies": [
         {
-          "name": "TOPRAK Eczanesi",
-          "address": "GAZİBEY MAH.NURULLAH EREN CAD.NO:56 (ULU CAMİ KARŞISI)",
-          "phone": "0(434)829-13-14"
+          "name": "BÜŞRA Eczanesi",
+          "address": "HÜSREVPAŞA MAH. ÇAM SİTESİ ZİRAAT BANKASI KARŞISI 1205 SOKAK NO:2/A",
+          "phone": "0(434)228-80-80"
         }
       ],
       "count": 1,
@@ -22,9 +22,9 @@
       "name": "Mutki",
       "pharmacies": [
         {
-          "name": "BARIŞ Eczanesi",
-          "address": "YENİ MAH.KİLER CAD.1 NO:2/A",
-          "phone": "0(434)711-26-25"
+          "name": "CAN Eczanesi",
+          "address": "Pınarbaşı Mah. Halk sokak No: 2/1 Mutki/ Bitlis",
+          "phone": "0(434)711-20-20"
         }
       ],
       "count": 1,
@@ -35,9 +35,9 @@
       "name": "Ahlat",
       "pharmacies": [
         {
-          "name": "TATLISU Eczanesi",
-          "address": "Ergezen mah.Mazlum Yegül Cad.No:139 AHLAT/BİTLİS",
-          "phone": "0(434)412-57-57"
+          "name": "ECEM Eczanesi",
+          "address": "SELÇUKLU MAH.ŞEHİT MESUT ARDIÇ CAD.METEOROLOJİ SK.CANBERK APARTMANI ALTI NO:5",
+          "phone": "0(505)849-81-94"
         }
       ],
       "count": 1,
@@ -48,9 +48,9 @@
       "name": "Adilcevaz",
       "pharmacies": [
         {
-          "name": "BULVAR Eczanesi",
-          "address": "ÇAYIR MAH. CUMHURİYET CADDESİ NO:276/E",
-          "phone": "0(434)502-67-02"
+          "name": "ESEN Eczanesi",
+          "address": "CEVİZLİ MAH. 801.SOKAK NO:4 A",
+          "phone": "0(434)311-20-01"
         }
       ],
       "count": 1,
@@ -61,9 +61,9 @@
       "name": "Güroymak",
       "pharmacies": [
         {
-          "name": "UĞUR Eczanesi",
-          "address": "GİRNE MAH.MUŞ BULVARI NO:19",
-          "phone": "0(434)511-26-47"
+          "name": "DEVA Eczanesi",
+          "address": "GÜROYMAK İLÇESİ BİTLİS BULVARI KÜMBET MAH. NO:7",
+          "phone": "0(434)511-38-00"
         }
       ],
       "count": 1,
@@ -74,9 +74,9 @@
       "name": "Hizan",
       "pharmacies": [
         {
-          "name": "Halk Eczanesi",
-          "address": "Kültür Mahallesi Faruk Bekarlar Cad. No:2/b",
-          "phone": "+904346112483"
+          "name": "HİZAN DEVA Eczanesi",
+          "address": "KÜLTÜR MAH.HASTANE CAD.NO:10/B",
+          "phone": "0(434)611-18-80"
         }
       ],
       "count": 1,
@@ -87,14 +87,14 @@
       "name": "Tatvan",
       "pharmacies": [
         {
-          "name": "ALTINDAL Eczanesi",
-          "address": "KARŞIYAKA MAH. HASTANE CAD. SAĞLIK İŞ MERKEZİ NO:20/B(RAHVA MEVKİ)",
-          "phone": "0(434)829-13-81"
+          "name": "ELA Eczanesi",
+          "address": "KÜLTÜR MAHLESİ CEMAL TAŞAR CAD.NO:63/",
+          "phone": "0(434)827-06-20"
         },
         {
-          "name": "DÜNYA Eczanesi",
-          "address": "TUĞ MAH. CUMHURİYET BULVARI NO:242/C(BARAN KUYUMCULUK KARŞISI) BARAN KUYUMCULUK KARŞISI",
-          "phone": "0(434)827-33-13"
+          "name": "ZEHRA Eczanesi",
+          "address": "KARŞIYAKA MAH. HASTANE CADDESİ SAĞLIKİŞ MERKEZİ NO:20/L(RAHVAMEVKİ)",
+          "phone": "0(434)829-12-52"
         }
       ],
       "count": 2,
@@ -102,7 +102,8 @@
     }
   ],
   "total": 8,
-  "fetched_at": "2026-12-31T18:11:16+03:00",
-  "source": "bitlisecza.org.tr + bitlis.eczaneleri.org + hurriyet.com.tr",
-  "source_mode": "merged"
+  "fetched_at": "2027-01-01T18:40:48+03:00",
+  "source": "bitlisecza.org.tr",
+  "source_mode": "bitlisecza_official",
+  "source_url": "https://www.bitlisecza.org.tr/nobetci-eczaneler"
 }
